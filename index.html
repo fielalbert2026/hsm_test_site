@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>HSM Worx — Sign in</title>
+  <link rel="icon" href="images/hsm_worx_logo_only.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/loginstyle.css">
+</head>
+<body>
+  <main class="scene">
+    <!-- Ambient field: the glow source the glass blurs -->
+    <div class="ambient" aria-hidden="true">
+      <div class="orb orb-violet"></div>
+      <div class="orb orb-blue"></div>
+      <div class="orb orb-gold"></div>
+      <div class="grain"></div>
+    </div>
+
+    <!-- Photo sheets: HSM's own engagements, floating glass prints -->
+    <div class="prints" aria-hidden="true">
+      <figure class="print print-a">
+        <img src="images/engagements/hsm_opening.jpg" alt="" loading="eager">
+        <figcaption>HSM opening</figcaption>
+      </figure>
+      <figure class="print print-b">
+        <img src="images/engagements/engagement-2.jpg" alt="" loading="lazy">
+        <figcaption>Team engagement</figcaption>
+      </figure>
+      <figure class="print print-c">
+        <img src="images/engagements/engagement-5.jpg" alt="" loading="lazy">
+        <figcaption>On the ground</figcaption>
+      </figure>
+    </div>
+
+    <!-- The form sheet -->
+    <section class="sheet" aria-labelledby="signin-title">
+      <header class="sheet-head">
+        <img class="logo" src="images/hsm_worx_logo.png" alt="HSM Worx">
+        <p class="tagline">One sign-on for everything HSM.</p>
+      </header>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" required
+                 placeholder="Your username" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="password">Password</label>
+            <button type="button" id="toggle-pass" class="toggle" aria-pressed="false"
+                    aria-label="Show password">Show</button>
+          </div>
+          <input id="password" name="password" type="password" autocomplete="current-password" required
+                 placeholder="Your password">
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" aria-live="assertive" hidden></p>
+
+        <button type="submit" class="sign-in">Sign in</button>
+      </form>
+
+      <p class="demo-note">
+        Demo access while accounts are being set up — user <strong>test</strong> · password <strong>admin</strong>
+      </p>
+    </section>
+  </main>
+
+  <script src="scripts/login.js"></script>
+</body>
+</html>

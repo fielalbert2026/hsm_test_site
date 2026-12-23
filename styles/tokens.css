@@ -1,0 +1,97 @@
+/* HSM Worx — shared design tokens.
+   Palette sampled from hsm_worx_logo.png / hsm_worx_logo_only.jpg pixels:
+   ink #252621 · violet #7833BD · gold #F39E0F · blue #1993D9 · red #EC1211 · cream #E4E4E4 */
+
+:root {
+  color-scheme: dark;
+
+  /* Ground: near-ink with a violet breath, so glass has something to blur */
+  --bg-0: #100F15;
+  --bg-1: #17151F;
+  --bg-2: #1E1D26;
+
+  /* Text: logo cream, warm not pure-white */
+  --text-hi: #F4F2EC;
+  --text-mid: #C6C3BC;
+  --text-low: #97948D;
+
+  /* Brand, straight from the logo */
+  --violet: #7833BD;
+  --violet-soft: #785A96;
+  --gold: #F39E0F;
+  --gold-bright: #E6A63A;
+  --blue: #1993D9;
+  --blue-bright: #3594CA;
+  --red: #EC1211;
+
+  /* Error red needs 4.5:1 on the dark ground; raw #EC1211 has ~3.9 */
+  --error: #FF8A80;
+  --error-strong: #FFB4AB;
+
+  /* Glass */
+  --glass-bg: rgba(30, 29, 38, 0.55);
+  --glass-bg-strong: rgba(24, 23, 31, 0.72);
+  --glass-border: rgba(244, 242, 236, 0.12);
+  --glass-border-hi: rgba(244, 242, 236, 0.22);
+  --glass-blur: 18px;
+
+  /* Depth: offset + blur, never zero-offset halos */
+  --shadow-1: 0 2px 6px rgba(5, 4, 10, 0.35), 0 12px 32px rgba(5, 4, 10, 0.35);
+  --shadow-2: 0 4px 10px rgba(5, 4, 10, 0.4), 0 24px 56px rgba(5, 4, 10, 0.45);
+
+  /* Type */
+  --font: "Archivo", system-ui, sans-serif;
+  --track-display: -0.03em;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 280ms;
+  --dur-slow: 640ms;
+
+  /* Rhythm */
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 9px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}
+
+/* Selection, caret, scrollbars from the palette — not browser defaults */
+::selection {
+  background: rgba(25, 147, 217, 0.45);
+  color: var(--text-hi);
+}
+
+* {
+  scrollbar-color: rgba(244, 242, 236, 0.25) transparent;
+  scrollbar-width: thin;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-0);
+  color: var(--text-hi);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
