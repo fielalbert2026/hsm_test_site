@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T15:45:00Z",
+  "title": "Design System: HSM Worx ERP",
+  "extensions": {
+    "colorMeta": {
+      "brand-blue": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "#1993D9",
+        "tonalRamp": [
+          "#0A1F2E",
+          "#0E3A54",
+          "#125A80",
+          "#1680AC",
+          "#1993D9",
+          "#45ABE4",
+          "#8ACDF0",
+          "#D2ECFA"
+        ]
+      },
+      "brand-gold": {
+        "role": "secondary",
+        "displayName": "Highlight Gold",
+        "canonical": "#F39E0F",
+        "tonalRamp": [
+          "#3D2704",
+          "#6B4408",
+          "#96600B",
+          "#C27D0D",
+          "#F39E0F",
+          "#F6B23E",
+          "#F9CB78",
+          "#FCE9C4"
+        ]
+      },
+      "brand-violet": {
+        "role": "tertiary",
+        "displayName": "Atmosphere Violet",
+        "canonical": "#7833BD",
+        "tonalRamp": [
+          "#1D0D2F",
+          "#341854",
+          "#4C2479",
+          "#622A9C",
+          "#7833BD",
+          "#9660D0",
+          "#B694E2",
+          "#DECFF2"
+        ]
+      },
+      "ink-ground": {
+        "role": "neutral",
+        "displayName": "Ink Ground",
+        "canonical": "#100F15",
+        "tonalRamp": [
+          "#08080B",
+          "#100F15",
+          "#17151F",
+          "#1E1D26",
+          "#2B2A34",
+          "#4A4952",
+          "#8B8992",
+          "#F4F2EC"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero greeting only — the one large voice per surface."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything else; labels and chips step down in size, not family."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rest",
+        "value": "0 2px 6px rgba(5,4,10,0.35), 0 12px 32px rgba(5,4,10,0.35)",
+        "purpose": "Glass sheets and cards at rest."
+      },
+      {
+        "name": "lifted",
+        "value": "0 4px 10px rgba(5,4,10,0.4), 0 24px 56px rgba(5,4,10,0.45)",
+        "purpose": "Hover and the hero band."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "All transitions and entrances."
+      },
+      {
+        "name": "durations",
+        "value": "160ms fast / 280ms medium / 640ms entrance / 900ms crossfade",
+        "purpose": "Feedback → layout → focal moment."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "1000px"
+      },
+      {
+        "name": "sm",
+        "value": "900px (login) / 640px (dashboard)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The only filled action color; blue means pressable.",
+      "html": "<button class=\"ds-btn-primary\">Sign in</button>",
+      "css": ".ds-btn-primary { background: #1993D9; color: #0A1F2E; font: 700 1rem Archivo, system-ui, sans-serif; height: 50px; padding: 0 22px; border: none; border-radius: 14px; cursor: pointer; box-shadow: 0 2px 6px rgba(5,4,10,.35), 0 10px 24px rgba(5,4,10,.3); transition: background 160ms cubic-bezier(.22,1,.36,1), transform 160ms cubic-bezier(.22,1,.36,1); } .ds-btn-primary:hover { background: #3594CA; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #F39E0F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": null,
+      "description": "Dark translucent field with gold focus.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Your username\">",
+      "css": ".ds-input { width: 100%; height: 48px; padding: 0 14px; font: 400 1rem Archivo, system-ui, sans-serif; color: #F4F2EC; background: rgba(16,15,21,.5); border: 1px solid rgba(244,242,236,.12); border-radius: 14px; caret-color: #E6A63A; } .ds-input::placeholder { color: #97948D; } .ds-input:focus { outline: none; border-color: #F39E0F; background: rgba(16,15,21,.68); }"
+    },
+    {
+      "name": "Glass Sheet",
+      "kind": "card",
+      "refersTo": "glass-sheet",
+      "description": "The world's core surface: frosted panel over the ambient field.",
+      "html": "<div class=\"ds-glass\">Content</div>",
+      "css": ".ds-glass { background: rgba(30,29,38,.55); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(244,242,236,.12); border-top-color: rgba(244,242,236,.22); border-radius: 20px; box-shadow: 0 2px 6px rgba(5,4,10,.35), 0 12px 32px rgba(5,4,10,.35); color: #F4F2EC; padding: 24px; }"
+    },
+    {
+      "name": "Module Card",
+      "kind": "card",
+      "refersTo": null,
+      "description": "Bento card linking to a module; gold icon chip, name, one-line description.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-chip\">icon</span><span class=\"ds-name\">Employee Records</span><span class=\"ds-desc\">Active, LOA, and resigned staff files</span></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; min-height: 148px; border-radius: 20px; background: rgba(30,29,38,.55); backdrop-filter: blur(18px); border: 1px solid rgba(244,242,236,.12); box-shadow: 0 2px 6px rgba(5,4,10,.35), 0 12px 32px rgba(5,4,10,.35); color: #F4F2EC; text-decoration: none; transition: transform 160ms cubic-bezier(.22,1,.36,1), border-color 160ms cubic-bezier(.22,1,.36,1); } .ds-card:hover { transform: translateY(-2px); border-color: rgba(244,242,236,.22); } .ds-chip { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: #E6A63A; background: rgba(243,158,15,.1); border: 1px solid rgba(243,158,15,.22); } .ds-name { font-weight: 700; } .ds-desc { font-size: .85rem; color: #C6C3BC; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "One glass door onto everything HSM.",
+    "overview": "A dark, quiet world where the company's own face — its logo palette and real engagement photos — glows through frosted glass. Violet, gold, and blue are the logo's own pixels: violet is atmosphere only, blue means \"you can act\", gold highlights and focuses, red only reports errors. Real photography is the content; there is no stock and no decorative fakery.",
+    "keyCharacteristics": [
+      "Ink ground with slow-drifting violet/blue/gold ambient fields behind frosted sheets.",
+      "Glass surfaces: rgba(30,29,38,0.55) + 18px backdrop blur + cream-tinted 1px borders.",
+      "One focal moment per surface; everything else stays quiet and equal."
+    ],
+    "rules": [
+      {
+        "name": "The One Action Color Rule",
+        "body": "If it's blue, you can press it; if you can press it, it's blue. Disabled actions lose the blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Violet Breathes Rule",
+        "body": "Violet appears only as large, blurred, slow fields — atmosphere behind glass, never ink.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do sample new accents from the logo's pixels first — the palette is the brand.",
+      "Do keep one focal moment per surface; siblings stay quiet.",
+      "Do use real engagement photos as content; captions describe the actual event."
+    ],
+    "donts": [
+      "Don't recolor or regenerate the logo — it sits on a light plate, unchanged.",
+      "Don't use violet for text, buttons, or small accents; it is atmosphere only.",
+      "Don't add colored glow shadows or gradient text; depth is neutral shadow + blur.",
+      "Don't use emoji as icons; the stroke set is 1.8-weight inline SVG."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "3dcb185b1b71cea709da6a06423ee874fe7d3d157a3e2a94fb6b18db66bf6f21"
+  }
+}
