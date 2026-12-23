@@ -131,9 +131,12 @@
 }
 
 .hero-sub {
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
+  margin-bottom: 0;
   font-size: 0.95rem;
-  color: var(--text-mid);
+  color: rgb(207, 161, 161);
+  font-size: 1.05rem;
+  font-weight: 700;
 }
 
 .hero-controls {
