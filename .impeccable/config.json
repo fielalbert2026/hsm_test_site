@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "styles/loginstyle.css"
+        ],
+        "createdAt": "2026-12-23T07:31:05.994Z",
+        "reason": "User-pinned glassmorphism world requires ambient color fields; orbs are the glow SOURCE the glass blurs, the specific effect the brief asked for"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-23T07:34:23.709Z",
+        "reason": "User-pinned glassmorphism world; ambient orbs are the glow SOURCE the glass blurs"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "dashboard.html"
+        ],
+        "createdAt": "2026-12-23T07:34:23.794Z",
+        "reason": "Hero is full-bleed media by design; the scrim is its inset and overlay text carries its own margins"
+      }
+    ]
+  }
+}

@@ -67,6 +67,12 @@
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-2);
   margin-bottom: var(--space-6);
+  isolation: isolate;
+}
+
+/* The scrim is the hero's inset: media stays full-bleed, text never touches glass */
+.hero > * {
+  z-index: 1;
 }
 
 .hero-slides,
@@ -299,7 +305,7 @@
 
 .ann-flag {
   flex: none;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
