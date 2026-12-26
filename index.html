@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <title>HSM Worx — Sign in</title>
   <link rel="icon" href="images/hsm_worx_logo_only.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,39 +13,25 @@
   <link rel="stylesheet" href="styles/loginstyle.css">
 </head>
 <body>
-  <main class="scene">
-    <!-- Ambient field: the glow source the glass blurs -->
-    <div class="ambient" aria-hidden="true">
-      <div class="orb orb-violet"></div>
-      <div class="orb orb-blue"></div>
-      <div class="orb orb-gold"></div>
-      <div class="grain"></div>
-    </div>
-
-    <!-- Photo sheets: HSM's own engagements, floating glass prints -->
-    <div class="prints" aria-hidden="true">
-      <figure class="print print-a">
-        <img src="images/engagements/hsm_opening.jpg" alt="" loading="eager">
-        <figcaption>HSM opening</figcaption>
-      </figure>
-      <figure class="print print-b">
-        <img src="images/engagements/engagement-2.jpg" alt="" loading="lazy">
-        <figcaption>Team engagement</figcaption>
-      </figure>
-      <figure class="print print-c">
-        <img src="images/engagements/engagement-5.jpg" alt="" loading="lazy">
-        <figcaption>On the ground</figcaption>
-      </figure>
-    </div>
-
-    <!-- The form sheet -->
-    <section class="sheet" aria-labelledby="signin-title">
-      <header class="sheet-head">
+  <main class="login-shell">
+    <section class="login-brand" aria-labelledby="brand-title">
+      <a class="brand-plate" href="index.html" aria-label="HSM Worx home">
         <img class="logo" src="images/hsm_worx_logo.png" alt="HSM Worx">
-        <p class="tagline">HSM's ERP System Prototype (TEST)</p>
-      </header>
+      </a>
+      <div class="brand-copy">
+        <h1 id="brand-title"><i>SUCCESS</i>, Driven by People</h1>
+        <p>Company tools and people records, brought together for the workday.</p>
+      </div>
+      <p class="brand-foot">HSM Worx internal workspace</p>
+    </section>
 
-      <form id="login-form" novalidate>
+    <section class="login-main" aria-labelledby="signin-title">
+      <form class="login-form" id="login-form" novalidate>
+        <header class="form-heading">
+          <h2 id="signin-title">Sign in</h2>
+          <p>Enter your details to continue to the HSM workspace.</p>
+        </header>
+
         <div class="field">
           <label for="username">Username</label>
           <input id="username" name="username" type="text" autocomplete="username" required
@@ -55,21 +41,17 @@
         <div class="field">
           <div class="label-row">
             <label for="password">Password</label>
-            <button type="button" id="toggle-pass" class="toggle" aria-pressed="false"
-                    aria-label="Show password">Show</button>
           </div>
           <input id="password" name="password" type="password" autocomplete="current-password" required
                  placeholder="Your password">
+                 <button type="button" id="toggle-pass" class="text-button" aria-pressed="false"
+                    aria-label="Show password">Show</button>
         </div>
 
         <p id="form-error" class="form-error" role="alert" aria-live="assertive" hidden></p>
-
-        <button type="submit" class="sign-in">Sign in</button>
+        <button type="submit" class="button button-primary sign-in">Sign in</button>
+        <p class="prototype-note">Prototype access only. Do not enter a work password.</p>
       </form>
-
-      <p class="demo-note">
-        This is just a prototype design. User: <strong>test</strong> · password <strong>admin</strong>
-      </p>
     </section>
   </main>
 

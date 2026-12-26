@@ -2,23 +2,22 @@
 version: 1
 slug: "index-html"
 primary_target: "index.html"
-related_targets: ["dashboard.html"]
+related_targets: ["dashboard.html","employee_records.html"]
 ---
 
-# Surface brief — Login + Dashboard
+# HSM Worx visual direction
 
-- **Scope:** index.html (login), dashboard.html — the two surfaces of the HSM ERP shell.
-- **Mode:** Operate. Audience: HSM employees logging in daily, work-hours, desktop-first, phones on the floor.
-- **Job:** sign in once, land on a map of all six modules; reach any module in one click.
-- **Proof:** real engagement photos, real module names, no filler copy, no fake claims.
-- **Constraints:** no backend; temp credentials test/admin labeled as demo; logos used as-is; works from file://.
-- **Direction:** user-pinned world (2026-12-23, quoted): "use a combination of minimalist and glassmorphism design approach… You can use a dark-themed approach while still following the color palette of the logo… Add animation… make sure to make it not look an ai-slop, no overexplaining of things, clear icons/images will suffice" + dashboard "hero boxes/cards" of the six modules with an engagement-photo carousel, "You can use some of it as a background if that looks good."
+- **Scope:** `index.html`, `dashboard.html`, and `employee_records.html`, sharing one responsive design system.
+- **Mode:** Operate. HSM employees sign in and find modules; HR and administrators review employee records.
+- **Job:** Sign in, reach the right module, and let authorized HR staff scan, search, and filter employee records.
+- **Proof:** Keep the HSM wordmark, real engagement photography, existing module names, illustrative employee rows, and working controls.
+- **Constraints:** Static HTML/CSS/vanilla JS; no live database or server-side authentication. Employee Records is HR/admin-only by policy, but current demo guards are not security controls. Keep sample data clearly labeled. Preserve the carousel and Bright Side dialog. Use only the company's logo palette and its silver neutrals. See `docs/employee-enrollment-security-plan.md` before enabling real records.
 
 ## Direction contract
 
-- **THESIS:** One glass door onto everything HSM owns — the category default refused is the centered-glass-card tutorial login.
-- **OWN-WORLD:** Ink ground (#100F15–#1E1D26) with violet/blue/gold ambient glows sampled from the logo pixels; frosted glass sheets (blur 18px, cream-tinted borders); cream text (#F4F2EC); blue #1993D9 reserved for actions, gold #F39E0F for focus/highlight, red only as error. Archivo throughout. Real engagement photos as physical glass prints, never stock.
-- **STORY:** The employee recognizes their company in the first second (real photos, real logo), signs in, and sees where everything lives — six named modules, nothing more.
-- **FIRST VIEWPORT:** Login — split scene: three floating captioned photo prints left, glass form sheet right (logo chip, two labeled fields, sign-in action, demo-credentials note). Dashboard — full-bleed photo hero (the carousel) with greeting, session bar, then the module bento.
-- **FORM:** seed: none (pinned) — the user's brief pins both the world (minimalist glassmorphism, dark, logo palette) and the first-surface experiences (redesigned login; dashboard with module hero boxes + engagement carousel + background photo use), quoted above. Roll db25a0a8c264a3bc0176e901353b87be ran; its assignment (warm light consumer surface) contradicts the pinned world, and a user-pinned decision beats the roll. Raise taken from declined challenger brand-identity-canon-saville-catalog-sleeve: "one element owns the field" — the dashboard carries a single focal signature (the photo hero band); everything below stays quiet and equal.
+- **THESIS:** HSM Worx uses the familiar structure of HR operations software so the interface recedes behind the employee task, refusing decorative dashboard chrome.
+- **OWN-WORLD:** Ink `#252621` anchors the persistent navigation, silver `#E4E4E4` carries the work surface, and raised silver `#CDCDCE` groups controls. HSM blue `#1993D9` marks actions and selection, gold `#F39E0F` marks attention, violet `#7833BD` groups supporting modules, and red `#EC1211` is reserved for errors. Use Archivo throughout, recognizable table and form conventions, restrained borders, and no extra hues or ornamental motifs.
+- **STORY:** Staff sign in and find the real module map; HR/admin operators reach the sample roster to search and filter. Non-live modules are marked planned, announcements remain labeled sample, and employee enrollment stays unavailable until secure authentication and the database boundary are implemented.
+- **FIRST VIEWPORT:** Sign-in is a direct HSM-branded two-column form. Dashboard and records share an ink left rail and compact top bar. Dashboard leads with a welcome, real engagement photo carousel, and a plain module list, with sample announcements below. Records leads with its title, disabled Add employee action and an adjacent setup note, search, status filter, result count, then the employee table; mobile rows become labeled records.
+- **FORM:** The user chose the standing category-standard HR operations direction (canon) from the code-led direction round; `seed:28b0bafead64de1c`. Quality bar: BambooHR, Rippling, and Workday. The familiar rail, toolbar, table, and field patterns are intentional, not ironic.
 - **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

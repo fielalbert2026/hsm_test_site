@@ -13,13 +13,19 @@
   }
 
   var whoName = document.getElementById("who-name");
+  var whoRole = document.getElementById("who-role");
   var u = session.user;
-  whoName.textContent = "Signed in as " + u.charAt(0).toUpperCase() + u.slice(1);
+  var displayName = u.charAt(0).toUpperCase() + u.slice(1);
+  var canViewEmployeeRecords = session.role === "hr" || session.role === "admin";
+  whoName.textContent = displayName;
+  whoRole.textContent = canViewEmployeeRecords ? "Demo HR access" : "Prototype access";
+  document.getElementById("employee-records-link").hidden = !canViewEmployeeRecords;
+  document.getElementById("employee-records-module").hidden = !canViewEmployeeRecords;
 
   var greet = document.getElementById("greet");
   var hour = new Date().getHours();
   var timeWord = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-  greet.textContent = timeWord + ", " + u.charAt(0).toUpperCase() + u.slice(1) + ".";
+  greet.textContent = timeWord + ", " + displayName + ".";
 
   document.getElementById("signout").addEventListener("click", function () {
     sessionStorage.removeItem("hsm-session");
@@ -41,7 +47,6 @@
   ];
 
   var slidesWrap = document.querySelector(".hero-slides");
-  var countEl = document.getElementById("hero-count");
   var current = 0;
   var timer = null;
   var INTERVAL = 6000;
@@ -49,6 +54,9 @@
   PHOTOS.forEach(function (p, i) {
     var fig = document.createElement("figure");
     fig.className = "slide" + (i === 0 ? " active" : "");
+    fig.setAttribute("aria-roledescription", "slide");
+    fig.setAttribute("aria-label", (i + 1) + " of " + PHOTOS.length);
+    fig.setAttribute("aria-hidden", String(i !== 0));
     var img = document.createElement("img");
     img.src = p.src;
     img.alt = p.alt;
@@ -57,26 +65,36 @@
     slidesWrap.appendChild(fig);
   });
   var slides = slidesWrap.querySelectorAll(".slide");
+  var countTotal = document.getElementById("hero-count-total");
+  countTotal.textContent = String(slides.length);
 
   function show(i) {
     current = (i + slides.length) % slides.length;
     slides.forEach(function (s, k) {
       s.classList.toggle("active", k === current);
+      s.setAttribute("aria-hidden", String(k !== current));
     });
-    countEl.textContent = (current + 1) + " / " + slides.length;
+    var currentCount = document.getElementById("hero-count-current");
+    currentCount.textContent = current + 1;
   }
 
   function restart() {
     clearInterval(timer);
-    timer = setInterval(function () { show(current + 1); }, INTERVAL);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      timer = setInterval(function () { show(current + 1); }, INTERVAL);
+    }
   }
 
   document.getElementById("hero-prev").addEventListener("click", function () { show(current - 1); restart(); });
   document.getElementById("hero-next").addEventListener("click", function () { show(current + 1); restart(); });
 
-  var hero = document.querySelector(".hero");
+  var hero = document.querySelector(".photo-carousel");
   hero.addEventListener("mouseenter", function () { clearInterval(timer); });
   hero.addEventListener("mouseleave", restart);
+  hero.addEventListener("focusin", function () { clearInterval(timer); });
+  hero.addEventListener("focusout", function (event) {
+    if (!hero.contains(event.relatedTarget)) restart();
+  });
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) clearInterval(timer);
     else restart();
@@ -96,21 +114,37 @@
     toastTimer = setTimeout(function () { toast.hidden = true; }, 3200);
   }
 
-  document.getElementById("quick-drop").addEventListener("click", function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    dropText.value = "";
+  document.getElementById("quick-drop").addEventListener("click", function () {
     dialog.showModal();
     dropText.focus();
   });
   document.getElementById("drop-cancel").addEventListener("click", function () {
     dialog.close();
   });
-  document.getElementById("drop-form").addEventListener("submit", function () {
-    var box = [];
-    try { box = JSON.parse(localStorage.getItem("hsm-brightside") || "[]"); } catch (e) { box = []; }
-    box.push({ text: dropText.value, at: new Date().toISOString(), user: session.user });
-    localStorage.setItem("hsm-brightside", JSON.stringify(box));
-    showToast("Dropped. Thank you — it lands in Bright Side.");
+  document.getElementById("drop-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var message = dropText.value.trim();
+    if (!message) {
+      dropText.focus();
+      return;
+    }
+
+    try {
+      var stored = localStorage.getItem("hsm-brightside");
+      var box = stored ? JSON.parse(stored) : [];
+      if (!Array.isArray(box)) {
+        showToast("Could not save. Existing browser data is not in the expected format.");
+        return;
+      }
+      box.push({ text: message, at: new Date().toISOString(), user: session.user });
+      localStorage.setItem("hsm-brightside", JSON.stringify(box));
+    } catch (error) {
+      showToast("Could not save. Check browser storage settings and try again.");
+      return;
+    }
+
+    dialog.close();
+    dropText.value = "";
+    showToast("Saved in this browser only. Nothing was sent to HSM.");
   });
 })();

@@ -1,0 +1,388 @@
+.app-page {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.side-rail {
+  position: fixed;
+  z-index: 5;
+  inset: 0 auto 0 0;
+  width: 248px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px 20px;
+  background: var(--ink);
+  color: var(--silver);
+}
+
+.side-rail .brand-plate {
+  align-self: flex-start;
+  margin: 0 4px;
+}
+
+.side-rail .logo {
+  width: 174px;
+  height: auto;
+}
+
+.primary-nav {
+  display: grid;
+  gap: 4px;
+  margin-top: 36px;
+}
+
+.nav-link {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: rgba(228, 228, 228, 0.88);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.nav-link svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.nav-link:hover {
+  background: rgba(228, 228, 228, 0.12);
+  color: var(--silver);
+}
+
+.nav-link.is-current {
+  background: var(--blue);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.nav-link:focus-visible {
+  outline-color: var(--silver);
+}
+
+.rail-note {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+  padding: 14px 8px 0;
+  border-top: 1px solid rgba(228, 228, 228, 0.3);
+  color: rgba(228, 228, 228, 0.82);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.rail-note-title {
+  color: var(--silver);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.workspace {
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 248px;
+}
+
+.topbar {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px clamp(20px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+
+.breadcrumb {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 0.83rem;
+}
+
+.breadcrumb a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumb strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.breadcrumb-divider {
+  color: var(--text-muted);
+}
+
+.account {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.account-copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  text-align: right;
+}
+
+.who-name,
+.who-role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.who-name {
+  max-width: 180px;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.who-role {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.signout {
+  flex: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.signout:hover {
+  border-color: var(--line-strong);
+  background: var(--silver-raised);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-content {
+  width: min(100%, 1380px);
+  padding: 32px clamp(20px, 4vw, 48px) 48px;
+  margin: 0 auto;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.page-heading p {
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: 0.91rem;
+  line-height: 1.5;
+}
+
+.prototype-banner {
+  margin: 0 0 22px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--silver-raised);
+  color: var(--ink);
+  font-size: 0.81rem;
+  line-height: 1.45;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 600;
+}
+
+.sample-label {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.toast {
+  position: fixed;
+  z-index: 20;
+  right: 16px;
+  bottom: 16px;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border: 1px solid var(--silver);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--silver);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+@media (max-width: 940px) {
+  .side-rail {
+    width: 220px;
+  }
+
+  .workspace {
+    margin-left: 220px;
+  }
+
+  .side-rail .logo {
+    width: 158px;
+  }
+}
+
+@media (max-width: 760px) {
+  .side-rail {
+    position: static;
+    width: 100%;
+    min-height: 0;
+    padding: 12px 16px 10px;
+  }
+
+  .side-rail .brand-plate {
+    margin: 0;
+  }
+
+  .side-rail .logo {
+    width: 146px;
+  }
+
+  .primary-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-top: 10px;
+    scrollbar-width: none;
+  }
+
+  .primary-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    flex: none;
+    min-height: 42px;
+    padding: 8px 10px;
+  }
+
+  .rail-note {
+    display: none;
+  }
+
+  .workspace {
+    margin-left: 0;
+  }
+
+  .topbar {
+    min-height: 58px;
+    padding: 8px 18px;
+  }
+
+  .page-content {
+    padding: 26px 18px 36px;
+  }
+}
+
+@media (max-width: 460px) {
+  .topbar {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 16px;
+  }
+
+  .breadcrumb {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 6px;
+    font-size: 0.76rem;
+  }
+
+  .account {
+    gap: 8px;
+  }
+
+  .account-copy {
+    max-width: 104px;
+  }
+
+  .who-name {
+    max-width: 104px;
+    font-size: 0.74rem;
+  }
+
+  .who-role {
+    display: none;
+  }
+
+  .signout {
+    padding: 7px;
+    font-size: 0.76rem;
+  }
+
+  .page-content {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .page-heading h1 {
+    font-size: 1.55rem;
+  }
+}

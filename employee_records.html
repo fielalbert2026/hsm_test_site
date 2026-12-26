@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>HSM Worx — Employee Records</title>
+  <link rel="icon" href="images/hsm_worx_logo_only.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/app.css">
+  <link rel="stylesheet" href="styles/emp.css">
+</head>
+<body class="app-page">
+  <div class="app-shell">
+    <aside class="side-rail" aria-label="Workspace navigation">
+      <a class="brand-plate" href="dashboard.html" aria-label="HSM Worx overview">
+        <img class="logo" src="images/hsm_worx_logo.png" alt="HSM Worx">
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="dashboard.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 4l9 6.8M5.5 9.5v10h13v-10M9.5 19.5v-6h5v6"></path></svg>
+          <span>Overview</span>
+        </a>
+        <a class="nav-link is-current" href="employee_records.html" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 3.5 4.8"></path></svg>
+          <span>Employee Records</span>
+        </a>
+      </nav>
+      <div class="rail-note">
+        <span class="rail-note-title">Prototype workspace</span>
+        <span>Sample content only. Access checks are not security controls.</span>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb" aria-label="Current page">
+          <a href="dashboard.html">HSM Worx</a>
+          <span class="breadcrumb-divider" aria-hidden="true">/</span>
+          <strong>Employee Records</strong>
+        </div>
+        <div class="account">
+          <div class="account-copy">
+            <span id="who-name" class="who-name">Demo user</span>
+            <span id="who-role" class="who-role">Prototype access</span>
+          </div>
+          <a class="signout" href="index.html" id="signout">Sign out</a>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <header class="page-heading records-heading">
+          <div>
+            <h1>Employee Records</h1>
+            <p>Review employee details and employment status.</p>
+          </div>
+          <div class="heading-action">
+            <button class="button button-primary" type="button" disabled
+                    aria-describedby="enrollment-note"
+                    title="Employee enrollment is unavailable in this prototype">
+              Add employee
+            </button>
+            <p id="enrollment-note" class="action-note">Enrollment is paused until secure HR sign-in and the employee database are connected.</p>
+          </div>
+        </header>
+
+        <p class="prototype-banner" role="note">Illustrative sample data only. HR/admin access is the intended policy; this prototype does not enforce it.</p>
+
+        <section class="records-section" aria-labelledby="records-heading">
+          <h2 id="records-heading" class="visually-hidden">Employee records</h2>
+          <div class="records-toolbar">
+            <form id="search-form" role="search">
+              <label class="visually-hidden" for="search-input">Search employee records</label>
+              <div class="search-control">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                  <path d="m16 16 5 5"></path>
+                </svg>
+                <input type="search" id="search-input"
+                       placeholder="Search employees" autocomplete="off">
+              </div>
+              <label class="visually-hidden" for="status-filter">Filter by employment status</label>
+              <select id="status-filter">
+                <option value="all">All statuses</option>
+                <option value="active">Active</option>
+                <option value="loa">Leave of absence</option>
+                <option value="resigned">Resigned</option>
+              </select>
+              <button type="button" class="button button-secondary clear-filters" id="clear-filters">
+                Clear
+              </button>
+            </form>
+            <p class="records-count" id="records-count" aria-live="polite">
+              <span id="records-count-prefix">Showing all</span>
+              <strong id="records-count-value">4</strong>
+              <span id="records-count-suffix">sample employees</span>
+            </p>
+          </div>
+
+          <div class="table-wrap" role="region" aria-label="Employee records table" tabindex="0">
+            <table class="records-table">
+              <caption class="visually-hidden">Illustrative employee records with contact and employment details</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Employee</th>
+                  <th scope="col">Department</th>
+                  <th scope="col">Job title</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Start date</th>
+                  <th scope="col">Manager</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="records-tbody">
+                <tr class="record-row" data-status="active">
+                  <td data-label="Employee">
+                    <div class="employee">
+                      <span class="employee-copy">
+                        <span class="emp-name">Alex Morgan</span>
+                        <span class="emp-email">alex.morgan@hsmworx.com</span>
+                        <span class="employee-id">Employee #1001</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td data-label="Department">Development</td>
+                  <td data-label="Job title">Engineering Lead</td>
+                  <td data-label="Status"><span class="status-badge status-active">Active</span></td>
+                  <td data-label="Start date"><time datetime="2021-06-14">Jun 14, 2021</time></td>
+                  <td data-label="Manager">Jamie Chen</td>
+                  <td data-label="Actions" class="actions">
+                    <button class="action-btn" type="button" data-action="view" aria-label="View Alex Morgan's sample record">View</button>
+                    <button class="action-btn" type="button" data-action="edit" aria-label="Edit Alex Morgan's sample record">Edit</button>
+                  </td>
+                </tr>
+                <tr class="record-row" data-status="active">
+                  <td data-label="Employee">
+                    <div class="employee">
+                      <span class="employee-copy">
+                        <span class="emp-name">Jordan Lee</span>
+                        <span class="emp-email">jordan.lee@hsmworx.com</span>
+                        <span class="employee-id">Employee #1002</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td data-label="Department">Human Resources</td>
+                  <td data-label="Job title">HR Coordinator</td>
+                  <td data-label="Status"><span class="status-badge status-active">Active</span></td>
+                  <td data-label="Start date"><time datetime="2023-01-09">Jan 9, 2023</time></td>
+                  <td data-label="Manager">Morgan Lee</td>
+                  <td data-label="Actions" class="actions">
+                    <button class="action-btn" type="button" data-action="view" aria-label="View Jordan Lee's sample record">View</button>
+                    <button class="action-btn" type="button" data-action="edit" aria-label="Edit Jordan Lee's sample record">Edit</button>
+                  </td>
+                </tr>
+                <tr class="record-row" data-status="loa">
+                  <td data-label="Employee">
+                    <div class="employee">
+                      <span class="employee-copy">
+                        <span class="emp-name">Sam Patel</span>
+                        <span class="emp-email">sam.patel@hsmworx.com</span>
+                        <span class="employee-id">Employee #1003</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td data-label="Department">Marketing</td>
+                  <td data-label="Job title">Marketing Manager</td>
+                  <td data-label="Status"><span class="status-badge status-loa">Leave of absence</span></td>
+                  <td data-label="Start date"><time datetime="2019-10-21">Oct 21, 2019</time></td>
+                  <td data-label="Manager">Taylor Reed</td>
+                  <td data-label="Actions" class="actions">
+                    <button class="action-btn" type="button" data-action="view" aria-label="View Sam Patel's sample record">View</button>
+                  </td>
+                </tr>
+                <tr class="record-row" data-status="resigned">
+                  <td data-label="Employee">
+                    <div class="employee">
+                      <span class="employee-copy">
+                        <span class="emp-name">Taylor Reed</span>
+                        <span class="emp-email">taylor.reed@hsmworx.com</span>
+                        <span class="employee-id">Employee #1004</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td data-label="Department">Finance</td>
+                  <td data-label="Job title">Finance Analyst</td>
+                  <td data-label="Status"><span class="status-badge status-resigned">Resigned</span></td>
+                  <td data-label="Start date"><time datetime="2020-03-02">Mar 2, 2020</time></td>
+                  <td data-label="Manager">—</td>
+                  <td data-label="Actions" class="actions">
+                    <button class="action-btn" type="button" data-action="view" aria-label="View Taylor Reed's sample record">View</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <h3>No employees found</h3>
+            <p>Try another name or status, or clear the current filters.</p>
+            <button type="button" class="button button-secondary" id="empty-clear-filters">Clear filters</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="scripts/emp.js"></script>
+</body>
+</html>

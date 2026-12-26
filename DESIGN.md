@@ -1,31 +1,31 @@
 ---
 name: HSM Worx ERP
-description: One sign-on for everything HSM — dark glassmorphism world from the logo's own palette.
+description: A familiar HR operations workspace in HSM's logo palette.
 colors:
-  ink-ground: "#100F15"
-  ink-raised: "#1E1D26"
-  cream: "#F4F2EC"
-  cream-muted: "#C6C3BC"
-  cream-faint: "#97948D"
-  brand-violet: "#7833BD"
-  brand-gold: "#F39E0F"
-  brand-blue: "#1993D9"
-  error-soft: "#FF8A80"
+  ink: "#252621"
+  silver: "#E4E4E4"
+  silver-raised: "#CDCDCE"
+  blue: "#1993D9"
+  gold: "#F39E0F"
+  violet: "#7833BD"
+  red: "#EC1211"
 typography:
-  display:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontWeight: 800
-    letterSpacing: "-0.03em"
-    lineHeight: 1.1
   body:
     fontFamily: "Archivo, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
+  title:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "1.85rem"
+    fontWeight: 700
+    lineHeight: 1.18
+    letterSpacing: "-0.035em"
 rounded:
-  sm: "9px"
-  md: "14px"
-  lg: "20px"
+  sm: "4px"
+  md: "8px"
+  lg: "12px"
+  pill: "999px"
 spacing:
   1: "4px"
   2: "8px"
@@ -36,98 +36,164 @@ spacing:
   7: "48px"
 components:
   button-primary:
-    backgroundColor: "{colors.brand-blue}"
-    textColor: "#0A1F2E"
-    rounded: "{rounded.md}"
-    height: "50px"
-    fontWeight: 700
-  glass-sheet:
-    backgroundColor: "rgba(30, 29, 38, 0.55)"
-    textColor: "{colors.cream}"
-    rounded: "{rounded.lg}"
-    backdropFilter: "blur(18px)"
+    backgroundColor: "{colors.blue}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "10px 16px"
+    height: "44px"
+  button-primary-hover:
+    backgroundColor: "{colors.gold}"
+  button-secondary:
+    backgroundColor: "{colors.silver}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "10px 16px"
+    height: "44px"
+  field:
+    backgroundColor: "{colors.silver}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "11px 13px"
+    height: "48px"
 ---
 
 # Design System: HSM Worx ERP
 
 ## Overview
 
-**Creative North Star: "One glass door onto everything HSM."**
-A dark, quiet world where the company's own face — its logo palette and real engagement
-photos — glows through frosted glass. Violet, gold, and blue are the logo's own pixels:
-violet is atmosphere only, blue means "you can act", gold highlights and focuses, red only
-reports errors. Real photography is the content; there is no stock and no decorative fakery.
+**Creative North Star: "The HSM Operations Desk."**
 
-**Key Characteristics:**
-- Ink ground (`#100F15`) with slow-drifting violet/blue/gold ambient fields behind frosted sheets.
-- Glass surfaces: `rgba(30,29,38,0.55)` + 18px backdrop blur + cream-tinted 1px borders.
-- One focal moment per surface; everything else stays quiet and equal.
+HSM Worx uses the familiar structure of HR operations software so the interface recedes
+behind the work. A persistent navigation rail, compact toolbar, searchable roster, and
+clearly labeled controls make routine tasks easy to scan without turning the product into
+a financial dashboard or a collection of decorative cards.
+
+The HSM logo palette supplies the visual character. Ink and silver establish hierarchy;
+blue, gold, violet, and red each have a specific operational role. Archivo keeps headings,
+forms, navigation, and employee data in one consistent voice. Real company photography
+remains the dashboard's visual feature.
+
+### Key Characteristics
+
+- Recognizable HR navigation, filters, forms, and employee table patterns.
+- A restrained ink-and-silver foundation with HSM logo colors used by role.
+- Flat structure, clear spacing, and compact borders instead of ornamental dashboard chrome.
+- Real engagement photography and explicitly labeled prototype content.
 
 ## Colors
 
-Warm-cream text on near-black violet-tinted ink; the logo's accent triad does real jobs.
+The palette stays close to HSM's logo; color indicates function rather than decoration.
 
 ### Primary
-- **Brand Blue** (#1993D9): the only action color — buttons, links, the quick-drop pill. Text on blue is `#0A1F2E` (4.98:1).
-- **Brand Gold** (#F39E0F / bright #E6A63A): module icon chips, focus rings, the Sample flag. Never body text on light grounds.
+
+- **Action Blue** (`#1993D9`): Primary actions, selected navigation, and actionable module cues.
+- **Attention Gold** (`#F39E0F`): Attention and hover emphasis, plus clear keyboard focus.
 
 ### Secondary
-- **Brand Violet** (#7833BD): ambient glows and glass tints only — never text, never buttons.
+
+- **Grouping Violet** (`#7833BD`): Supporting module groups and secondary status cues.
+
+### Tertiary
+
+- **Error Red** (`#EC1211`): Validation and error borders; pair with ink copy.
 
 ### Neutral
-- **Ink Ground** (#100F15 → raised #1E1D26): page and surface ground.
-- **Cream** (#F4F2EC): primary text. **Cream Muted** (#C6C3BC): secondary text. **Cream Faint** (#97948D): notes only (5.5:1 on glass).
 
-### Named Rules
-**The One Action Color Rule.** If it's blue, you can press it; if you can press it, it's blue. Disabled actions lose the blue.
+- **Ink** (`#252621`): Main text, navigation rail, borders, and controls.
+- **Silver** (`#E4E4E4`): Main work surface and fields.
+- **Raised Silver** (`#CDCDCE`): Grouped toolbars, hover surfaces, and contained controls.
 
-**The Violet Breathes Rule.** Violet appears only as large, blurred, slow fields — atmosphere behind glass, never ink.
+**The Palette Role Rule.** Keep logo colors within their established roles; do not add hues
+or use accent fills as decoration. Use ink text on logo-color fills and avoid blue or red
+for small body copy on silver.
 
 ## Typography
 
-**Display / Body:** Archivo (Google Fonts, 400–800), system-ui fallback — one family carries everything.
+**Body and headings:** Archivo with a `system-ui, sans-serif` fallback. One family keeps
+the employee data, navigation, and form controls coherent and legible.
+
 ### Hierarchy
-- **Display** (800, clamp(1.7rem, 3.4vw, 2.6rem), -0.03em): hero greeting only.
-- **Title** (700, 1.05–1.2rem): card names, section heads.
-- **Body** (400, 1rem/1.5): inputs, descriptions at 0.85–0.92rem.
-- **Label** (600, 0.85rem): field labels, chips, counters (tabular numerals for counts).
+
+- **Title** (700, `1.85rem`, `1.18` line-height, `-0.035em` tracking): Page headings.
+- **Body** (400, `1rem`, `1.5` line-height): Interface copy and employee details.
+- **Supporting labels** (usually `0.7rem`–`0.9rem`, 500–600): Table labels, status, controls,
+  and metadata; keep dense copy readable and sentence case.
 
 ## Layout
 
-12-column bento for modules (spans 5/3/4 · 4/5/3 on desktop, 6-col at ≤1000px, 1-col at ≤640px).
-Login is a two-column scene (prints 1.15fr | sheet 480px) collapsing to a single centered column ≤900px.
-Spacing rhythm 4/8/12/16/24/32/48; more space above headings than below.
+The application uses a persistent 248px navigation rail and compact top bar on desktop.
+The rail narrows to 220px at 940px, then moves above the workspace as a horizontal
+navigation strip at 760px. Main content is centered up to 1380px, with 32px top padding and
+responsive 20px–48px side gutters.
+
+The sign-in page is a two-column brand-and-form layout that stacks at 760px. The dashboard
+places a bounded real-photo carousel beside a plain module list and stacks those regions
+at 960px. Employee Records places its enrollment state above the search and status toolbar,
+result count, and table. At 1280px and below, each employee row becomes a labeled record
+card; very narrow cards become one column at 420px.
+
+Use the 4/8/12/16/24/32/48px spacing rhythm. Align content to the task, use whitespace and
+single-pixel rules to separate groups, and keep the search and result count easy to locate.
+
+**The Task Before Treatment Rule.** Establish hierarchy with alignment and spacing before
+adding borders or color emphasis.
 
 ## Elevation & Depth
 
-**Shadow Vocabulary:** `0 2px 6px rgba(5,4,10,.35), 0 12px 32px rgba(5,4,10,.35)` (rest) →
-`0 4px 10px …, 0 24px 56px …` (hover/hero). Neutral black shadows only — colored glows are not used.
-Depth comes from blur: `backdrop-filter: blur(18px) saturate(1.15)` on glass; stronger `blur(24px)` on dialogs.
+Surfaces are flat and opaque. There are no elevation shadows, colored glows, or blur
+effects; raised silver and thin ink rules distinguish grouped controls from the work
+surface.
+
+**Shadow Vocabulary:** None.
 
 ## Shapes
 
-Radii 9/14/20px, consistently rounded-rectangular; pills (999px) for chips and counters.
-Glass borders: 1px `rgba(244,242,236,0.12)`, brightened to 0.22 on hover/focus; top edge slightly
-brighter to catch light. Photo prints carry small rotations (−4° to +3°) as physical objects.
+Use the shared 4px, 8px, and 12px corner scale sparingly for controls, compact badges, and
+dialogs. Keep the sign-in sheet, navigation rail, and roster structure square-edged. Status
+badges alone use a full pill radius. Table rows are separated by rules on desktop and
+become lightly outlined record cards on compact screens.
 
 ## Components
 
-- **Buttons** — Primary: blue fill, dark ink text `#0A1F2E`, 50px, radius 14px, hover lifts −1px with brighter blue. Ghost: transparent, glass border. Pills for in-card actions.
-- **Inputs** — 48px, dark translucent fill `rgba(16,15,21,0.5)`, glass border, gold caret; focus turns the border gold and raises fill opacity; `:user-invalid` turns it error-soft.
-- **Cards (module bento)** — glass sheet anatomy, 148px min-height, gold-tinted 44px icon chip, name + one-line description; hover raises −2px and brightens border.
-- **Hero carousel** — full-bleed photos in a 20px-radius frame, bottom scrim for legibility, Ken Burns push 1.04→1.12 over 9s, crossfade 900ms; glass prev/next buttons (44px) + tabular counter pill.
-- **Dialog** — native `<dialog>`, glass-strong background, blur 24px, dimmed backdrop with 4px blur.
-- **Toast** — fixed bottom-center glass pill, `role="status"`.
+- **Buttons:** Primary actions use blue with ink text; hover uses gold. Secondary controls
+  use silver with an ink border and raised-silver hover. Keep a 44px minimum target and make
+  disabled actions visibly unavailable.
+- **Fields and filters:** Keep labels visible, surfaces opaque, borders explicit, and focus
+  visible. The employee search and status select share the toolbar; errors use red borders
+  with readable ink messages.
+- **Navigation:** The dark ink rail anchors the workspace. The current route uses blue and
+  ink; on compact screens, navigation becomes a horizontally scrollable strip.
+- **Employee records:** Keep the table's employee, department, job title, status, start
+  date, manager, and action columns aligned and scannable. On narrow screens, preserve the
+  same information as labeled record cards. The result count and empty state explain the
+  current filter outcome.
+- **Status badges:** Use compact, readable pills; blue tints active, gold tints leave of
+  absence, and neutral ink tints resigned status.
+- **Module rows:** Use a plain list with clear titles, one-line descriptions, compact
+  availability cues, and separators rather than identical raised cards.
+- **Photo carousel:** Use real HSM engagement images in a bounded frame, with 44px controls,
+  a readable count, and no text over people or event details.
+- **Dialogs and feedback:** Use the native dialog for Bright Side and a high-contrast ink
+  toast for action feedback. Respect reduced-motion preferences.
+- **Prototype notice:** Clearly label sample employee and announcement content. Keep
+  enrollment disabled until real authentication and database authorization are in place.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** sample new accents from the logo's pixels first — the palette is the brand.
-- **Do** keep one focal moment per surface; siblings stay quiet.
-- **Do** use real engagement photos as content; captions describe the actual event.
+
+- **Do** use the HSM logo palette and keep the supplied logo assets unchanged.
+- **Do** keep employee and announcement examples visibly labeled as sample content.
+- **Do** use the recognizable HR workflow, with the table and filters as the primary records
+  interface.
+- **Do** keep focus visible, interactions keyboard-operable, and reduced motion respected.
 
 ### Don't:
-- **Don't** recolor or regenerate the logo — it sits on a light plate, unchanged.
-- **Don't** use violet for text, buttons, or small accents; it is atmosphere only.
-- **Don't** add colored glow shadows or gradient text; depth is neutral shadow + blur.
-- **Don't** use emoji as icons; the stroke set is 1.8-weight inline SVG.
+
+- **Don't** make demo credentials or browser route guards look like real security controls.
+- **Don't** enable enrollment or display live employee data before server authentication
+  and database authorization are ready.
+- **Don't** imitate a credit-score product, add decorative dashboard cards, or introduce
+  gradients, glass, blur, or glow.
+- **Don't** recolor the HSM logo, put text over the engagement photography, or use emoji as
+  icons.

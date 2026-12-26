@@ -3,130 +3,170 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <title>HSM Worx — Dashboard</title>
+  <meta name="color-scheme" content="light">
+  <title>HSM Worx — Overview</title>
   <link rel="icon" href="images/hsm_worx_logo_only.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/app.css">
   <link rel="stylesheet" href="styles/dashboard.css">
 </head>
-<body>
-  <main class="dash">
-    <!-- Session bar -->
-    <header class="bar">
-      <img class="logo" src="images/hsm_worx_logo.png" alt="HSM Worx">
-      <div class="who">
-        <span id="who-name" class="who-name">Signed in</span>
-        <a class="signout" href="index.html" id="signout">Sign out</a>
-      </div>
-    </header>
-
-    <!-- Hero: the carousel is the signature moment -->
-    <section class="hero" aria-roledescription="carousel" aria-label="Company engagements">
-      <div class="hero-slides">
-        <!-- slides injected by scripts/dashboard.js from images/engagements -->
-      </div>
-      <div class="hero-overlay">
-        <p class="greet" id="greet">Welcome back.</p>
-        <p class="hero-sub">HSM Fam 🔥</p>
-      </div>
-      <div class="hero-controls">
-        <button class="hero-btn" id="hero-prev" aria-label="Previous photo">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <span class="hero-count" id="hero-count" aria-live="polite">1 / 11</span>
-        <button class="hero-btn" id="hero-next" aria-label="Next photo">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-    </section>
-
-    <!-- Module bento -->
-    <section class="grid" aria-label="Modules">
-      <a class="card card-emp" href="#">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M16 11a4 4 0 10-8 0 4 4 0 008 0zm-8 6a6 6 0 00-6 6h2a4 4 0 014-4h8a4 4 0 014 4h2a6 6 0 00-6-6H8z" fill="currentColor"/></svg>
-        </span>
-        <span class="card-name">Employee Records</span>
-        <span class="card-desc">Active, LOA, and resigned staff files</span>
+<body class="app-page">
+  <div class="app-shell">
+    <aside class="side-rail" aria-label="Workspace navigation">
+      <a class="brand-plate" href="dashboard.html" aria-label="HSM Worx overview">
+        <img class="logo" src="images/hsm_worx_logo.png" alt="HSM Worx">
       </a>
-
-      <a class="card card-ats" href="#">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 5h6M9 3h6a1 1 0 011 1v2a1 1 0 01-1 1H9a1 1 0 01-1-1V4a1 1 0 011-1zm-3 4h12a2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V9a2 2 0 012-2zm3 6h6m-6 4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="card-name">Application Tracking</span>
-        <span class="card-desc">HR hiring pipeline</span>
-      </a>
-
-      <div class="card card-bright">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3a6 6 0 00-3.5 10.9c.7.5 1 1.3 1 2.1h5c0-.8.3-1.6 1-2.1A6 6 0 0012 3zM9.5 18h5m-4.5 3h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="card-name">Bright Side</span>
-        <span class="card-desc">Ideas and concerns, heard</span>
-        <button type="button" class="quick-drop" id="quick-drop">Drop a suggestion</button>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link is-current" href="dashboard.html" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 4l9 6.8M5.5 9.5v10h13v-10M9.5 19.5v-6h5v6"></path></svg>
+          <span>Overview</span>
+        </a>
+        <a class="nav-link" id="employee-records-link" href="employee_records.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 3.5 4.8"></path></svg>
+          <span>Employee Records</span>
+        </a>
+      </nav>
+      <div class="rail-note">
+        <span class="rail-note-title">Prototype workspace</span>
+        <span>Sample content only. Access checks are not security controls.</span>
       </div>
+    </aside>
 
-      <a class="card card-profile" href="#">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 20v-1a5 5 0 015-5h6a5 5 0 015 5v1M12 3a4 4 0 100 8 4 4 0 000-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="card-name">Company Profile</span>
-        <span class="card-desc">The public face of HSM</span>
-      </a>
+    <main class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb" aria-label="Current page">
+          <span>HSM Worx</span>
+          <span class="breadcrumb-divider" aria-hidden="true">/</span>
+          <strong>Overview</strong>
+        </div>
+        <div class="account">
+          <div class="account-copy">
+            <span id="who-name" class="who-name">Demo user</span>
+            <span id="who-role" class="who-role">Prototype access</span>
+          </div>
+          <a class="signout" href="index.html" id="signout">Sign out</a>
+        </div>
+      </header>
 
-      <a class="card card-leader" href="#">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 21h8m-4-4v4M6 4h12v4a6 6 0 01-12 0V4zM6 5H3v2a4 4 0 003 3.87M18 5h3v2a4 4 0 01-3 3.87" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="card-name">Leaderboards</span>
-        <span class="card-desc">KPIs per department</span>
-      </a>
+      <div class="page-content">
+        <header class="page-heading">
+          <h1 id="greet">Welcome back.</h1>
+          <p>Company updates and quick access to HSM tools.</p>
+        </header>
 
-      <a class="card card-analytics" href="#">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 20h16M7 16v-5m5 5V8m5 8v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="card-name">Business Analytics</span>
-        <span class="card-desc">Where HSM stands today</span>
-      </a>
-    </section>
+        <p class="prototype-banner" role="note">Prototype only. This demo is not connected to live employee data.</p>
 
-    <!-- Announcements -->
-    <section class="ann" aria-labelledby="ann-title">
-      <h2 id="ann-title">Announcements</h2>
-      <ul class="ann-list" id="ann-list">
-        <li>
-          <span class="ann-flag">Sample</span>
-          <span class="ann-text">Holiday schedule announcements will appear here once Company Profile is live.</span>
-        </li>
-        <li>
-          <span class="ann-flag">Sample</span>
-          <span class="ann-text">Leaders can post company-wide notices from the Company Profile module.</span>
-        </li>
-      </ul>
-    </section>
-  </main>
+        <div class="overview-grid">
+          <section class="photo-section" aria-labelledby="photo-title">
+            <div class="section-heading">
+              <h2 id="photo-title">HSM moments</h2>
+            </div>
+            <div class="photo-carousel" role="group" aria-roledescription="carousel" aria-label="HSM company events">
+              <div class="hero-slides"></div>
+              <div class="carousel-controls">
+                <span class="hero-count" aria-live="polite">
+                  <span id="hero-count-current">1</span> of <span id="hero-count-total">11</span>
+                </span>
+                <button class="carousel-button" id="hero-prev" type="button" aria-label="Previous photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg>
+                </button>
+                <button class="carousel-button" id="hero-next" type="button" aria-label="Next photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+                </button>
+              </div>
+            </div>
+          </section>
 
-  <!-- Bright Side quick drop -->
+          <section class="modules-section" aria-labelledby="modules-title">
+            <div class="section-heading">
+              <h2 id="modules-title">Modules</h2>
+            </div>
+            <div class="module-list">
+              <a class="module-row" id="employee-records-module" href="employee_records.html">
+                <span class="module-copy">
+                  <span class="module-name">Employee Records</span>
+                  <span class="module-description">HR and administrator staff files</span>
+                </span>
+                <span class="module-state">Open</span>
+              </a>
+              <div class="module-row">
+                <span class="module-copy">
+                  <span class="module-name">Bright Side</span>
+                  <span class="module-description">Share an idea or concern</span>
+                </span>
+                <button type="button" class="module-action" id="quick-drop">Share</button>
+              </div>
+              <div class="module-row module-row-planned">
+                <span class="module-copy">
+                  <span class="module-name">Application Tracking</span>
+                  <span class="module-description">HR hiring pipeline</span>
+                </span>
+                <span class="module-state">Planned</span>
+              </div>
+              <div class="module-row module-row-planned">
+                <span class="module-copy">
+                  <span class="module-name">Company Profile</span>
+                  <span class="module-description">Company information and announcements</span>
+                </span>
+                <span class="module-state">Planned</span>
+              </div>
+              <div class="module-row module-row-planned">
+                <span class="module-copy">
+                  <span class="module-name">Leaderboards</span>
+                  <span class="module-description">Department performance indicators</span>
+                </span>
+                <span class="module-state">Planned</span>
+              </div>
+              <div class="module-row module-row-planned">
+                <span class="module-copy">
+                  <span class="module-name">Business Analytics</span>
+                  <span class="module-description">Company performance reporting</span>
+                </span>
+                <span class="module-state">Planned</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="announcements" aria-labelledby="ann-title">
+          <div class="section-heading">
+            <h2 id="ann-title">Announcements</h2>
+            <span class="sample-label">Sample content</span>
+          </div>
+          <ul class="ann-list" id="ann-list">
+            <li>
+              <span class="ann-flag">Sample</span>
+              <span class="ann-text">Holiday schedule announcements will appear here once Company Profile is available.</span>
+            </li>
+            <li>
+              <span class="ann-flag">Sample</span>
+              <span class="ann-text">Leaders can post company-wide notices from Company Profile once it is available.</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
   <dialog id="drop-dialog" class="drop-dialog" aria-labelledby="drop-title">
-    <form id="drop-form" method="dialog">
-      <h2 id="drop-title">Drop it in Bright Side</h2>
+    <form id="drop-form">
+      <h2 id="drop-title">Share with Bright Side</h2>
+      <p class="dialog-description">Your suggestion stays in this browser. It is not sent to HSM.</p>
       <label for="drop-text">Your idea, suggestion, or concern</label>
-      <textarea id="drop-text" rows="5" required placeholder="Say it straight — it goes to the people who can act on it."></textarea>
-      <p class="drop-note">Saved on this device for now; it moves to the real box when Bright Side goes live.</p>
+      <textarea id="drop-text" rows="5" required maxlength="2000"
+                placeholder="Write a suggestion or concern"></textarea>
+      <p class="drop-note">Saved in this browser only; this prototype has no submission service.</p>
       <div class="drop-actions">
-        <button type="button" class="ghost" id="drop-cancel">Cancel</button>
-        <button type="submit" class="sign-in" id="drop-send">Send it</button>
+        <button type="button" class="button button-secondary" id="drop-cancel">Cancel</button>
+        <button type="submit" class="button button-primary" id="drop-send">Save on this device</button>
       </div>
     </form>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
   <script src="scripts/dashboard.js"></script>
 </body>
 </html>

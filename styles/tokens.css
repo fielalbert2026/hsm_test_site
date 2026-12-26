@@ -1,58 +1,25 @@
-/* HSM Worx — shared design tokens.
-   Palette sampled from hsm_worx_logo.png / hsm_worx_logo_only.jpg pixels:
-   ink #252621 · violet #7833BD · gold #F39E0F · blue #1993D9 · red #EC1211 · cream #E4E4E4 */
-
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Ground: near-ink with a violet breath, so glass has something to blur */
-  --bg-0: #100F15;
-  --bg-1: #17151F;
-  --bg-2: #1E1D26;
-
-  /* Text: logo cream, warm not pure-white */
-  --text-hi: #F4F2EC;
-  --text-mid: #C6C3BC;
-  --text-low: #97948D;
-
-  /* Brand, straight from the logo */
-  --violet: #7833BD;
-  --violet-soft: #785A96;
-  --gold: #F39E0F;
-  --gold-bright: #E6A63A;
+  --ink: #252621;
+  --silver: #E4E4E4;
+  --silver-raised: #CDCDCE;
   --blue: #1993D9;
-  --blue-bright: #3594CA;
+  --gold: #F39E0F;
+  --violet: #7833BD;
   --red: #EC1211;
 
-  /* Error red needs 4.5:1 on the dark ground; raw #EC1211 has ~3.9 */
-  --error: #FF8A80;
-  --error-strong: #FFB4AB;
+  --text-muted: rgba(37, 38, 33, 0.76);
+  --line: rgba(37, 38, 33, 0.2);
+  --line-strong: rgba(37, 38, 33, 0.42);
 
-  /* Glass */
-  --glass-bg: rgba(30, 29, 38, 0.55);
-  --glass-bg-strong: rgba(24, 23, 31, 0.72);
-  --glass-border: rgba(244, 242, 236, 0.12);
-  --glass-border-hi: rgba(244, 242, 236, 0.22);
-  --glass-blur: 18px;
-
-  /* Depth: offset + blur, never zero-offset halos */
-  --shadow-1: 0 2px 6px rgba(5, 4, 10, 0.35), 0 12px 32px rgba(5, 4, 10, 0.35);
-  --shadow-2: 0 4px 10px rgba(5, 4, 10, 0.4), 0 24px 56px rgba(5, 4, 10, 0.45);
-
-  /* Type */
   --font: "Archivo", system-ui, sans-serif;
-  --track-display: -0.03em;
-
-  /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 160ms;
-  --dur-med: 280ms;
-  --dur-slow: 640ms;
 
-  /* Rhythm */
-  --radius-lg: 20px;
-  --radius-md: 14px;
-  --radius-sm: 9px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -62,27 +29,109 @@
   --space-7: 48px;
 }
 
-/* Selection, caret, scrollbars from the palette — not browser defaults */
-::selection {
-  background: rgba(25, 147, 217, 0.45);
-  color: var(--text-hi);
-}
-
 * {
-  scrollbar-color: rgba(244, 242, 236, 0.25) transparent;
+  box-sizing: border-box;
+  scrollbar-color: rgba(37, 38, 33, 0.4) transparent;
   scrollbar-width: thin;
 }
 
+::selection {
+  background: var(--blue);
+  color: var(--ink);
+}
+
 :focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+html {
+  min-width: 320px;
+  background: var(--silver);
 }
 
 body {
+  margin: 0;
+  background: var(--silver);
+  color: var(--ink);
   font-family: var(--font);
-  background: var(--bg-0);
-  color: var(--text-hi);
   -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.brand-plate {
+  width: max-content;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  background: var(--silver);
+}
+
+.button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.button-primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--ink);
+}
+
+.button-primary:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.button-secondary {
+  background: var(--silver);
+  color: var(--ink);
+}
+
+.button-secondary:hover {
+  border-color: var(--ink);
+  background: var(--silver-raised);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

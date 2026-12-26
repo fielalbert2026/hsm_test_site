@@ -1,6 +1,4 @@
-/* Login behavior — placeholder auth until a backend exists.
-   shortcut: credentials are hardcoded client-side (readable in source),
-   replace with real auth the moment user data is real. */
+/* Demo sign-in only. This client-side check is not authentication. */
 (function () {
   "use strict";
 
@@ -14,7 +12,7 @@
   var passInput = document.getElementById("password");
   var toggle = document.getElementById("toggle-pass");
   var errorEl = document.getElementById("form-error");
-  var sheet = document.querySelector(".sheet");
+  var loginForm = document.querySelector(".login-form");
   var submitBtn = form.querySelector(".sign-in");
 
   var attempts = 0;
@@ -24,15 +22,16 @@
   function showError(msg) {
     errorEl.textContent = msg;
     errorEl.hidden = false;
-    sheet.classList.remove("shake");
-    // restart the shake animation
-    void sheet.offsetWidth;
-    sheet.classList.add("shake");
+    loginForm.classList.remove("is-feedback");
+    void loginForm.offsetWidth;
+    loginForm.classList.add("is-feedback");
   }
 
   function clearError() {
     errorEl.textContent = "";
     errorEl.hidden = true;
+    userInput.removeAttribute("aria-invalid");
+    passInput.removeAttribute("aria-invalid");
   }
 
   function updateLockMessage() {
@@ -54,7 +53,9 @@
 
     if (!userInput.value.trim() || !passInput.value) {
       showError("Enter both a username and a password.");
-      (userInput.value.trim() ? passInput : userInput).focus();
+      var emptyInput = userInput.value.trim() ? passInput : userInput;
+      emptyInput.setAttribute("aria-invalid", "true");
+      emptyInput.focus();
       return;
     }
 
@@ -63,6 +64,7 @@
     if (userInput.value.trim() === DEMO_USER && passInput.value === DEMO_PASS) {
       sessionStorage.setItem("hsm-session", JSON.stringify({
         user: userInput.value.trim(),
+        role: "hr",
         at: Date.now()
       }));
       clearError();
@@ -71,6 +73,8 @@
     }
 
     attempts++;
+    userInput.setAttribute("aria-invalid", "true");
+    passInput.setAttribute("aria-invalid", "true");
     if (attempts >= MAX_ATTEMPTS) {
       lockedUntil = Date.now() + LOCKOUT_MS;
       submitBtn.disabled = true;
@@ -91,4 +95,5 @@
 
   userInput.addEventListener("input", clearError);
   passInput.addEventListener("input", clearError);
+
 })();

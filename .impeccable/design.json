@@ -1,112 +1,159 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T15:45:00Z",
+  "generatedAt": "2026-12-26T12:03:51.799998Z",
   "title": "Design System: HSM Worx ERP",
   "extensions": {
     "colorMeta": {
-      "brand-blue": {
-        "role": "primary",
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#252621",
+        "tonalRamp": [
+          "#0B0B09",
+          "#262724",
+          "#454542",
+          "#666663",
+          "#898986",
+          "#AEAEAB",
+          "#D4D5D1",
+          "#EEEFEB"
+        ]
+      },
+      "silver": {
+        "role": "surface",
+        "displayName": "Silver",
+        "canonical": "#E4E4E4",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#AEAEAE",
+          "#D4D4D4",
+          "#EEEEEE"
+        ]
+      },
+      "silver-raised": {
+        "role": "surface",
+        "displayName": "Raised Silver",
+        "canonical": "#CDCDCE",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#262627",
+          "#454546",
+          "#666667",
+          "#89898A",
+          "#AEAEAE",
+          "#D4D4D5",
+          "#EEEEEF"
+        ]
+      },
+      "blue": {
+        "role": "action",
         "displayName": "Action Blue",
         "canonical": "#1993D9",
         "tonalRamp": [
-          "#0A1F2E",
-          "#0E3A54",
-          "#125A80",
-          "#1680AC",
-          "#1993D9",
-          "#45ABE4",
-          "#8ACDF0",
-          "#D2ECFA"
+          "#000438",
+          "#00275B",
+          "#00497F",
+          "#006CA5",
+          "#3891CC",
+          "#60B7F4",
+          "#88DEFF",
+          "#A2F9FF"
         ]
       },
-      "brand-gold": {
-        "role": "secondary",
-        "displayName": "Highlight Gold",
+      "gold": {
+        "role": "attention",
+        "displayName": "Attention Gold",
         "canonical": "#F39E0F",
         "tonalRamp": [
-          "#3D2704",
-          "#6B4408",
-          "#96600B",
-          "#C27D0D",
-          "#F39E0F",
-          "#F6B23E",
-          "#F9CB78",
-          "#FCE9C4"
+          "#290000",
+          "#4D0C00",
+          "#713100",
+          "#965400",
+          "#BD7800",
+          "#E59D3C",
+          "#FFC466",
+          "#FFDE81"
         ]
       },
-      "brand-violet": {
-        "role": "tertiary",
-        "displayName": "Atmosphere Violet",
+      "violet": {
+        "role": "grouping",
+        "displayName": "Grouping Violet",
         "canonical": "#7833BD",
         "tonalRamp": [
-          "#1D0D2F",
-          "#341854",
-          "#4C2479",
-          "#622A9C",
-          "#7833BD",
-          "#9660D0",
-          "#B694E2",
-          "#DECFF2"
+          "#1D0045",
+          "#39006A",
+          "#581E8F",
+          "#7A45B6",
+          "#9E6ADE",
+          "#C390FF",
+          "#EAB7FF",
+          "#FFD1FF"
         ]
       },
-      "ink-ground": {
-        "role": "neutral",
-        "displayName": "Ink Ground",
-        "canonical": "#100F15",
+      "red": {
+        "role": "error",
+        "displayName": "Error Red",
+        "canonical": "#EC1211",
         "tonalRamp": [
-          "#08080B",
-          "#100F15",
-          "#17151F",
-          "#1E1D26",
-          "#2B2A34",
-          "#4A4952",
-          "#8B8992",
-          "#F4F2EC"
+          "#400000",
+          "#6A0000",
+          "#940000",
+          "#BF0F0D",
+          "#EA4639",
+          "#FF705F",
+          "#FF9884",
+          "#FFB39E"
         ]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Hero greeting only — the one large voice per surface."
-      },
       "body": {
         "displayName": "Body",
-        "purpose": "Everything else; labels and chips step down in size, not family."
+        "purpose": "Archivo for interface copy, employee data, navigation, and controls."
+      },
+      "title": {
+        "displayName": "Page Title",
+        "purpose": "Archivo page headings with a compact, restrained hierarchy."
       }
     },
-    "shadows": [
-      {
-        "name": "rest",
-        "value": "0 2px 6px rgba(5,4,10,0.35), 0 12px 32px rgba(5,4,10,0.35)",
-        "purpose": "Glass sheets and cards at rest."
-      },
-      {
-        "name": "lifted",
-        "value": "0 4px 10px rgba(5,4,10,0.4), 0 24px 56px rgba(5,4,10,0.45)",
-        "purpose": "Hover and the hero band."
-      }
-    ],
+    "shadows": [],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "All transitions and entrances."
+        "purpose": "Short interaction feedback."
       },
       {
-        "name": "durations",
-        "value": "160ms fast / 280ms medium / 640ms entrance / 900ms crossfade",
-        "purpose": "Feedback → layout → focal moment."
+        "name": "interaction-duration",
+        "value": "160ms",
+        "purpose": "Button, navigation, and row feedback."
+      },
+      {
+        "name": "carousel-fade",
+        "value": "360ms",
+        "purpose": "Photo changes; disabled when reduced motion is requested."
       }
     ],
     "breakpoints": [
       {
-        "name": "md",
-        "value": "1000px"
+        "name": "employee-cards",
+        "value": "1280px"
       },
       {
-        "name": "sm",
-        "value": "900px (login) / 640px (dashboard)"
+        "name": "dashboard-stack",
+        "value": "960px"
+      },
+      {
+        "name": "navigation-stack-and-login-stack",
+        "value": "760px"
+      },
+      {
+        "name": "compact-record-card",
+        "value": "420px"
       }
     ]
   },
@@ -115,70 +162,120 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The only filled action color; blue means pressable.",
-      "html": "<button class=\"ds-btn-primary\">Sign in</button>",
-      "css": ".ds-btn-primary { background: #1993D9; color: #0A1F2E; font: 700 1rem Archivo, system-ui, sans-serif; height: 50px; padding: 0 22px; border: none; border-radius: 14px; cursor: pointer; box-shadow: 0 2px 6px rgba(5,4,10,.35), 0 10px 24px rgba(5,4,10,.3); transition: background 160ms cubic-bezier(.22,1,.36,1), transform 160ms cubic-bezier(.22,1,.36,1); } .ds-btn-primary:hover { background: #3594CA; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #F39E0F; outline-offset: 2px; }"
+      "description": "Blue action with ink text; gold hover reinforces attention.",
+      "html": "<button class=\"ds-button-primary\">Add employee</button>",
+      "css": ".ds-button-primary { min-height: 44px; padding: 10px 16px; border: 1px solid #1993D9; border-radius: 4px; background: #1993D9; color: #252621; font: 600 0.9rem Archivo, system-ui, sans-serif; } .ds-button-primary:hover { border-color: #F39E0F; background: #F39E0F; } .ds-button-primary:focus-visible { outline: 2px solid #252621; outline-offset: 3px; } .ds-button-primary:active { transform: translateY(1px); }"
     },
     {
-      "name": "Input",
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Silver control with an ink border and raised-silver hover.",
+      "html": "<button class=\"ds-button-secondary\">Clear filters</button>",
+      "css": ".ds-button-secondary { min-height: 44px; padding: 10px 16px; border: 1px solid rgba(37,38,33,.42); border-radius: 4px; background: #E4E4E4; color: #252621; font: 600 0.9rem Archivo, system-ui, sans-serif; } .ds-button-secondary:hover { border-color: #252621; background: #CDCDCE; } .ds-button-secondary:focus-visible { outline: 2px solid #252621; outline-offset: 3px; } .ds-button-secondary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Search Field",
       "kind": "input",
-      "refersTo": null,
-      "description": "Dark translucent field with gold focus.",
-      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Your username\">",
-      "css": ".ds-input { width: 100%; height: 48px; padding: 0 14px; font: 400 1rem Archivo, system-ui, sans-serif; color: #F4F2EC; background: rgba(16,15,21,.5); border: 1px solid rgba(244,242,236,.12); border-radius: 14px; caret-color: #E6A63A; } .ds-input::placeholder { color: #97948D; } .ds-input:focus { outline: none; border-color: #F39E0F; background: rgba(16,15,21,.68); }"
+      "refersTo": "field",
+      "description": "Labeled opaque field with a visible border and keyboard focus.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-search\">Search employees</label><input class=\"ds-field\" id=\"ds-search\" type=\"search\">",
+      "css": ".ds-field-label { display: block; margin-bottom: 8px; color: #252621; font: 600 0.9rem Archivo, system-ui, sans-serif; } .ds-field { min-height: 48px; padding: 11px 13px; border: 1px solid rgba(37,38,33,.42); border-radius: 4px; background: #E4E4E4; color: #252621; font: 400 1rem Archivo, system-ui, sans-serif; } .ds-field:hover { border-color: #252621; } .ds-field:focus-visible { border-color: #1993D9; outline: 2px solid #252621; outline-offset: 2px; background: #CDCDCE; } .ds-field:active { border-color: #1993D9; }"
     },
     {
-      "name": "Glass Sheet",
-      "kind": "card",
-      "refersTo": "glass-sheet",
-      "description": "The world's core surface: frosted panel over the ambient field.",
-      "html": "<div class=\"ds-glass\">Content</div>",
-      "css": ".ds-glass { background: rgba(30,29,38,.55); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(244,242,236,.12); border-top-color: rgba(244,242,236,.22); border-radius: 20px; box-shadow: 0 2px 6px rgba(5,4,10,.35), 0 12px 32px rgba(5,4,10,.35); color: #F4F2EC; padding: 24px; }"
+      "name": "Current Navigation Link",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Ink rail link; blue marks the current workspace route.",
+      "html": "<a class=\"ds-nav-link ds-nav-link-current\" href=\"#records\">Employee Records</a>",
+      "css": ".ds-nav-link { min-height: 46px; display: flex; align-items: center; padding: 9px 12px; border: 1px solid transparent; border-radius: 4px; color: rgba(228,228,228,.88); font: 500 0.88rem Archivo, system-ui, sans-serif; text-decoration: none; } .ds-nav-link:hover { background: rgba(228,228,228,.12); color: #E4E4E4; } .ds-nav-link:focus-visible { outline: 2px solid #E4E4E4; outline-offset: 2px; } .ds-nav-link:active { background: rgba(228,228,228,.2); } .ds-nav-link-current { background: #1993D9; color: #252621; font-weight: 600; }"
     },
     {
-      "name": "Module Card",
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": null,
+      "description": "Compact pill that pairs a status label with a restrained HSM tint.",
+      "html": "<span class=\"ds-status ds-status-active\">Active</span>",
+      "css": ".ds-status { min-height: 26px; display: inline-flex; align-items: center; padding: 4px 9px; border: 1px solid rgba(37,38,33,.2); border-radius: 999px; color: #252621; font: 600 0.74rem/1.2 Archivo, system-ui, sans-serif; } .ds-status-active { border-color: rgba(25,147,217,.55); background: rgba(25,147,217,.16); }"
+    },
+    {
+      "name": "Employee Record",
       "kind": "card",
       "refersTo": null,
-      "description": "Bento card linking to a module; gold icon chip, name, one-line description.",
-      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-chip\">icon</span><span class=\"ds-name\">Employee Records</span><span class=\"ds-desc\">Active, LOA, and resigned staff files</span></a>",
-      "css": ".ds-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; min-height: 148px; border-radius: 20px; background: rgba(30,29,38,.55); backdrop-filter: blur(18px); border: 1px solid rgba(244,242,236,.12); box-shadow: 0 2px 6px rgba(5,4,10,.35), 0 12px 32px rgba(5,4,10,.35); color: #F4F2EC; text-decoration: none; transition: transform 160ms cubic-bezier(.22,1,.36,1), border-color 160ms cubic-bezier(.22,1,.36,1); } .ds-card:hover { transform: translateY(-2px); border-color: rgba(244,242,236,.22); } .ds-chip { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: #E6A63A; background: rgba(243,158,15,.1); border: 1px solid rgba(243,158,15,.22); } .ds-name { font-weight: 700; } .ds-desc { font-size: .85rem; color: #C6C3BC; }"
+      "description": "Compact labeled employee details used when the table reflows on smaller screens.",
+      "html": "<article class=\"ds-employee-record\"><strong>Alex Morgan</strong><span>Development</span><span>Active</span><button class=\"ds-record-action\">View</button></article>",
+      "css": ".ds-employee-record { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 14px; padding: 14px; border: 1px solid rgba(37,38,33,.2); border-radius: 4px; background: #E4E4E4; color: #252621; font: 400 0.82rem/1.4 Archivo, system-ui, sans-serif; } .ds-record-action { min-width: 44px; min-height: 44px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #252621; text-decoration: underline; } .ds-record-action:hover { border-color: rgba(37,38,33,.2); background: #CDCDCE; } .ds-record-action:focus-visible { outline: 2px solid #252621; outline-offset: 2px; } .ds-record-action:active { background: #CDCDCE; }"
+    },
+    {
+      "name": "Module Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Plain directory row with a title, short description, and availability cue.",
+      "html": "<a class=\"ds-module-row\" href=\"#records\"><span>Employee Records</span><span>Open</span></a>",
+      "css": ".ds-module-row { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 10px; border-bottom: 1px solid rgba(37,38,33,.2); color: #252621; font: 600 0.88rem Archivo, system-ui, sans-serif; text-decoration: none; } .ds-module-row:hover { background: #CDCDCE; } .ds-module-row:focus-visible { outline: 2px solid #252621; outline-offset: 2px; } .ds-module-row:active { background: rgba(25,147,217,.16); }"
+    },
+    {
+      "name": "Photo Carousel Controls",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "44px previous and next controls sit within the real-photo frame.",
+      "html": "<div class=\"ds-carousel-controls\"><span>1 / 11</span><button class=\"ds-carousel-button\" aria-label=\"Previous photo\">Previous</button><button class=\"ds-carousel-button\" aria-label=\"Next photo\">Next</button></div>",
+      "css": ".ds-carousel-controls { min-height: 56px; display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border-top: 1px solid rgba(37,38,33,.2); background: #CDCDCE; color: #252621; font: 400 0.8rem Archivo, system-ui, sans-serif; } .ds-carousel-button { min-width: 44px; min-height: 44px; border: 1px solid rgba(37,38,33,.42); border-radius: 4px; background: #E4E4E4; color: #252621; } .ds-carousel-button:hover { border-color: #1993D9; background: #1993D9; } .ds-carousel-button:focus-visible { outline: 2px solid #252621; outline-offset: 2px; } .ds-carousel-button:active { background: #F39E0F; }"
+    },
+    {
+      "name": "Bright Side Dialog",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Native modal dialog for a suggestion or concern, styled as an opaque silver surface.",
+      "html": "<dialog class=\"ds-dialog\" open><h2>Bright Side</h2><p>Share a suggestion or concern.</p><button class=\"ds-dialog-close\">Close</button></dialog>",
+      "css": ".ds-dialog { width: min(480px,calc(100vw - 32px)); padding: 26px; border: 1px solid rgba(37,38,33,.42); border-radius: 8px; background: #E4E4E4; color: #252621; font: 400 0.86rem/1.5 Archivo, system-ui, sans-serif; } .ds-dialog::backdrop { background: rgba(37,38,33,.68); } .ds-dialog-close { min-height: 44px; padding: 8px 12px; border: 1px solid rgba(37,38,33,.42); border-radius: 4px; background: #E4E4E4; color: #252621; } .ds-dialog-close:hover { background: #CDCDCE; } .ds-dialog-close:focus-visible { outline: 2px solid #252621; outline-offset: 2px; } .ds-dialog-close:active { background: #CDCDCE; }"
+    },
+    {
+      "name": "Feedback Toast",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "High-contrast ink feedback for a completed local prototype action.",
+      "html": "<div class=\"ds-toast\" role=\"status\">Saved on this device only.</div>",
+      "css": ".ds-toast { max-width: min(440px,calc(100vw - 32px)); padding: 12px 16px; border: 1px solid #E4E4E4; border-radius: 4px; background: #252621; color: #E4E4E4; font: 400 0.86rem/1.45 Archivo, system-ui, sans-serif; }"
     }
   ],
   "narrative": {
-    "northStar": "One glass door onto everything HSM.",
-    "overview": "A dark, quiet world where the company's own face — its logo palette and real engagement photos — glows through frosted glass. Violet, gold, and blue are the logo's own pixels: violet is atmosphere only, blue means \"you can act\", gold highlights and focuses, red only reports errors. Real photography is the content; there is no stock and no decorative fakery.",
+    "northStar": "The HSM Operations Desk.",
+    "overview": "HSM Worx uses the familiar structure of HR operations software so the interface recedes behind the work. A persistent navigation rail, compact toolbar, searchable roster, and clearly labeled controls make routine tasks easy to scan without turning the product into a financial dashboard or a collection of decorative cards.\n\nThe HSM logo palette supplies the visual character. Ink and silver establish hierarchy; blue, gold, violet, and red each have a specific operational role. Archivo keeps headings, forms, navigation, and employee data in one consistent voice. Real company photography remains the dashboard's visual feature.",
     "keyCharacteristics": [
-      "Ink ground with slow-drifting violet/blue/gold ambient fields behind frosted sheets.",
-      "Glass surfaces: rgba(30,29,38,0.55) + 18px backdrop blur + cream-tinted 1px borders.",
-      "One focal moment per surface; everything else stays quiet and equal."
+      "Recognizable HR navigation, filters, forms, and employee table patterns.",
+      "A restrained ink-and-silver foundation with HSM logo colors used by role.",
+      "Flat structure, clear spacing, and compact borders instead of ornamental dashboard chrome.",
+      "Real engagement photography and explicitly labeled prototype content."
     ],
     "rules": [
       {
-        "name": "The One Action Color Rule",
-        "body": "If it's blue, you can press it; if you can press it, it's blue. Disabled actions lose the blue.",
+        "name": "Palette Role",
+        "body": "Keep logo colors within their established roles; do not add hues or use accent fills as decoration. Use ink text on logo-color fills and avoid blue or red for small body copy on silver.",
         "section": "colors"
       },
       {
-        "name": "The Violet Breathes Rule",
-        "body": "Violet appears only as large, blurred, slow fields — atmosphere behind glass, never ink.",
-        "section": "colors"
+        "name": "Task Before Treatment",
+        "body": "Establish hierarchy with alignment and spacing before adding borders or color emphasis.",
+        "section": "layout"
       }
     ],
     "dos": [
-      "Do sample new accents from the logo's pixels first — the palette is the brand.",
-      "Do keep one focal moment per surface; siblings stay quiet.",
-      "Do use real engagement photos as content; captions describe the actual event."
+      "Do use the HSM logo palette and keep the supplied logo assets unchanged.",
+      "Do keep employee and announcement examples visibly labeled as sample content.",
+      "Do use the recognizable HR workflow, with the table and filters as the primary records interface.",
+      "Do keep focus visible, interactions keyboard-operable, and reduced motion respected."
     ],
     "donts": [
-      "Don't recolor or regenerate the logo — it sits on a light plate, unchanged.",
-      "Don't use violet for text, buttons, or small accents; it is atmosphere only.",
-      "Don't add colored glow shadows or gradient text; depth is neutral shadow + blur.",
-      "Don't use emoji as icons; the stroke set is 1.8-weight inline SVG."
+      "Don't make demo credentials or browser route guards look like real security controls.",
+      "Don't enable enrollment or display live employee data before server authentication and database authorization are ready.",
+      "Don't imitate a credit-score product, add decorative dashboard cards, or introduce gradients, glass, blur, or glow.",
+      "Don't recolor the HSM logo, put text over the engagement photography, or use emoji as icons."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "3dcb185b1b71cea709da6a06423ee874fe7d3d157a3e2a94fb6b18db66bf6f21"
+    "digest": "2f321b88d971bbd556ddabf5c0a39994e4b8d3af0bb432f8a56038a98ad23621"
   }
 }
